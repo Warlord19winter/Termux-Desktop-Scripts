@@ -1,5 +1,6 @@
 ## Updates for this repo
-Hollow Knight is now playable on termux
+
+prism launcher fixed with added tmp folder
 
 ## You supply your own game files
 
