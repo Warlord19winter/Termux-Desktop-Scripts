@@ -25,8 +25,10 @@
 # tomlplusplus is not packaged for Termux, so it is built here too. It is
 # header-only, so that part is quick.
 #
-# Minecraft itself needs a Java runtime; Termux's OpenJDK 21 works for
-# current versions. Older Minecraft may want an older JDK.
+# JAVA: openjdk-21 below only BUILDS Prism's small Java helper. Minecraft
+# itself cannot run on Termux's Bionic JVM - LWJGL's natives are glibc-linked
+# (NEEDED: libc.so.6) and fail to dlopen. So this script also installs a glibc
+# Temurin JDK 25 under glibc-runner and writes the wrapper Prism runs the game on.
 
 set -eu
 
@@ -76,6 +78,27 @@ cmake -B build -G Ninja \
 echo "==> Building (this takes a while)"
 cmake --build build -j"$JOBS"
 
+echo "==> Installing the glibc Java 25 runtime for Minecraft"
+if ! command -v glibc-runner; then
+    echo "glibc-runner missing - run Scripts/Programs/glibc.sh first, then rerun this."
+    exit 1
+fi
+mkdir -p "$HOME/jdk-glibc"
+curl -fL -o "$HOME/jdk-glibc/temurin25.tar.gz" "https://api.adoptium.net/v3/binary/latest/25/ga/linux/aarch64/jdk/hotspot/normal/eclipse"
+tar -xzf "$HOME/jdk-glibc/temurin25.tar.gz" -C "$HOME/jdk-glibc"
+for d in "$HOME"/jdk-glibc/jdk-25*/; do JDK_DIR="${d%/}"; done
+
+# A writable temp dir - Forge's installer writes to /tmp, which Android denies.
+mkdir -p "$HOME/.cache/prism-tmp"
+
+# The wrapper Prism runs the game on, with the temp dir baked in.
+cat > "$HOME/jdk-glibc/java-glibc" << WRAP
+#!/data/data/com.termux/files/usr/bin/bash
+export DISPLAY=\${DISPLAY:-:0}
+exec glibc-runner "$JDK_DIR/bin/java" "-Djava.io.tmpdir=$HOME/.cache/prism-tmp" "\$@"
+WRAP
+chmod +x "$HOME/jdk-glibc/java-glibc"
+
 echo "==> Writing launcher"
 mkdir -p "$DEST"
 cat > "$DEST/prism-run.sh" << 'EOF'
@@ -89,16 +112,16 @@ chmod +x "$DEST/prism-run.sh"
 
 cat << 'EOF'
 
-Prism Launcher built.
+Prism Launcher built, and the glibc Java 25 runtime is set up.
 
 Start Termux:X11, then run:
   ~/games/prism-run.sh
 
-On first run it will ask for a Java runtime - point it at
-  $PREFIX/lib/jvm/java-21-openjdk
+For each Minecraft instance, set Java under Edit -> Settings -> Java:
+  Java Executable: ~/jdk-glibc/java-glibc
+  Java Arguments:  -Djna.nosys=true
 
 You will need a Minecraft account to play online.
 
-Note the build tree in ~/build/PrismLauncher is where the binary lives;
-do not delete it.
+The build tree in ~/build/PrismLauncher is where the binary lives; do not delete it.
 EOF
