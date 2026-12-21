@@ -27,8 +27,10 @@
 #
 # JAVA: openjdk-21 below only BUILDS Prism's small Java helper. Minecraft
 # itself cannot run on Termux's Bionic JVM - LWJGL's natives are glibc-linked
-# (NEEDED: libc.so.6) and fail to dlopen. So this script also installs a glibc
-# Temurin JDK 25 under glibc-runner and writes the wrapper Prism runs the game on.
+# (NEEDED: libc.so.6) and fail to dlopen. So this script also installs glibc
+# Temurin JDKs (17 and 25) and a small launcher that runs the game through the
+# glibc loader. The per-version wrappers go in Prism's managed java dir, so each
+# instance picks the right Java on its own with nothing to set by hand.
 
 set -eu
 
@@ -78,26 +80,50 @@ cmake -B build -G Ninja \
 echo "==> Building (this takes a while)"
 cmake --build build -j"$JOBS"
 
-echo "==> Installing the glibc Java 25 runtime for Minecraft"
+echo "==> Installing the glibc Java runtimes for Minecraft"
 if ! command -v glibc-runner; then
     echo "glibc-runner missing - run Scripts/Programs/glibc.sh first, then rerun this."
     exit 1
 fi
 mkdir -p "$HOME/jdk-glibc"
+
+# Different Minecraft versions want different Java, so grab both common ones.
+curl -fL -o "$HOME/jdk-glibc/temurin17.tar.gz" "https://api.adoptium.net/v3/binary/latest/17/ga/linux/aarch64/jdk/hotspot/normal/eclipse"
+tar -xzf "$HOME/jdk-glibc/temurin17.tar.gz" -C "$HOME/jdk-glibc"
 curl -fL -o "$HOME/jdk-glibc/temurin25.tar.gz" "https://api.adoptium.net/v3/binary/latest/25/ga/linux/aarch64/jdk/hotspot/normal/eclipse"
 tar -xzf "$HOME/jdk-glibc/temurin25.tar.gz" -C "$HOME/jdk-glibc"
-for d in "$HOME"/jdk-glibc/jdk-25*/; do JDK_DIR="${d%/}"; done
 
 # A writable temp dir - Forge's installer writes to /tmp, which Android denies.
 mkdir -p "$HOME/.cache/prism-tmp"
 
-# The wrapper Prism runs the game on, with the temp dir baked in.
-cat > "$HOME/jdk-glibc/java-glibc" << WRAP
+# Shared launcher: runs a glibc Java through the glibc loader directly, so
+# nothing leans on the system glibc-runner (a Termux update can't break it).
+# Quoted args keep spaces in instance names from splitting.
+GLIBC_DIR="$HOME/.local/share/PrismLauncher/glibc"
+mkdir -p "$GLIBC_DIR"
+cat > "$GLIBC_DIR/java.sh" << 'JAVASH'
 #!/data/data/com.termux/files/usr/bin/bash
-export DISPLAY=\${DISPLAY:-:0}
-exec glibc-runner "$JDK_DIR/bin/java" "-Djava.io.tmpdir=$HOME/.cache/prism-tmp" "\$@"
+JDK="$1"; shift
+GLIBC=/data/data/com.termux/files/usr/glibc
+export DISPLAY="${DISPLAY:-:0}"
+export PATH="$GLIBC/bin:$PATH"
+unset LD_PRELOAD
+exec "$GLIBC/lib/ld-linux-aarch64.so.1" "$JDK/bin/java" "-Djava.io.tmpdir=$HOME/.cache/prism-tmp" "$@"
+JAVASH
+chmod +x "$GLIBC_DIR/java.sh"
+
+# Per-version wrappers in Prism's managed java dir, so each instance
+# auto-detects the matching Java with nothing to point by hand.
+for V in 17 25; do
+    WDIR="$HOME/.local/share/PrismLauncher/java/temurin-$V-glibc/bin"
+    mkdir -p "$WDIR"
+    cat > "$WDIR/java" << WRAP
+#!/data/data/com.termux/files/usr/bin/bash
+for d in "\$HOME"/jdk-glibc/jdk-$V*/; do JDK="\${d%/}"; done
+exec "\$HOME/.local/share/PrismLauncher/glibc/java.sh" "\$JDK" "\$@"
 WRAP
-chmod +x "$HOME/jdk-glibc/java-glibc"
+    chmod +x "$WDIR/java"
+done
 
 echo "==> Writing launcher"
 mkdir -p "$DEST"
@@ -112,14 +138,14 @@ chmod +x "$DEST/prism-run.sh"
 
 cat << 'EOF'
 
-Prism Launcher built, and the glibc Java 25 runtime is set up.
+Prism Launcher built, and the glibc Java 17 and 25 runtimes are set up.
 
 Start Termux:X11, then run:
   ~/games/prism-run.sh
 
-For each Minecraft instance, set Java under Edit -> Settings -> Java:
-  Java Executable: ~/jdk-glibc/java-glibc
-  Java Arguments:  -Djna.nosys=true
+Prism auto-detects both Java versions, so each instance picks the right one.
+If an instance ever shows no Java, choose the temurin-*-glibc entry under
+Edit -> Settings -> Java.
 
 You will need a Minecraft account to play online.
 
