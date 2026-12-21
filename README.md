@@ -1,6 +1,6 @@
 ## Updates for this repo
 
-prism launcher fixed with added tmp folder
+added a dependancy folder for prism launcher
 
 ## You supply your own game files
 
