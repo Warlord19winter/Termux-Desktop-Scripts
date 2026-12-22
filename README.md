@@ -21,7 +21,7 @@ Termux on Android — no root, no proot.
 | Device | Cpu | Gpu | Ram | Storage |
 |---|---|---|---|---|
 | S24 Ultra | Snapdragon 8 Gen 3 | Adreno 750 | 12GB | 256GB |
-| Red Magic 9 |||||
+| Red Magic 9 Pro | Snapdragon 8 Gen 3 | Adreno 750 | 12GB | 256GB |
 
 ## Quick start
 
