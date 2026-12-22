@@ -19,8 +19,8 @@ Termux on Android — no root, no proot.
 ## Tested Devices
 
 | Device | Cpu | Gpu | Ram | Storage |
-|---|---|---|---|
-| `S24 Ultra` |||
+|---|---|---|---|---|
+| `S24 Ultra` |||||
 
 ## Quick start
 
