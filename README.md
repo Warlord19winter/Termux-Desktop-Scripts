@@ -20,7 +20,8 @@ Termux on Android — no root, no proot.
 
 | Device | Cpu | Gpu | Ram | Storage |
 |---|---|---|---|---|
-| `S24 Ultra` |||||
+| S24 Ultra |||||
+| Red Magic 9 |||||
 
 ## Quick start
 
