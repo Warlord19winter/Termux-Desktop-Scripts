@@ -19,10 +19,8 @@ Termux on Android — no root, no proot.
 ## Tested Devices
 
 | Device | Cpu | Gpu | Ram | Storage |
-
 |---|---|---|---|
-
-| `S24 Ultra` |
+| `S24 Ultra` |||
 
 ## Quick start
 
@@ -82,16 +80,16 @@ bash setup.sh install Games factorio ~/storage/downloads/factorio_installer.sh
 
 | Script | System | Time to install |
 |---|---|---|
-| `duckstation` | PlayStation 1 |
-| `pcsx-rearmed` | PlayStation 1 |
-| `pcsx2` | PlayStation 2 |
-| `ppsspp` | PSP |
-| `vita3k` | PS Vita |
-| `rpcs3` | PlayStation 3 |
-| `xemu` | Original Xbox |
-| `mgba` | GBA / GB / GBC |
-| `o2em` | Magnavox Odyssey 2 |
-| `retroarch` | More Emulators via cores |
+| duckstation | PlayStation 1 |
+| pcsx-rearmed | PlayStation 1 |
+| pcsx2 | PlayStation 2 |
+| ppsspp | PSP |
+| vita3k | PS Vita |
+| rpcs3 | PlayStation 3 |
+| xemu | Original Xbox |
+| mgba | GBA / GB / GBC |
+| o2em | Magnavox Odyssey 2 |
+| retroarch | More Emulators via cores |
 
 **Games** 
 
