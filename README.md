@@ -18,10 +18,10 @@ Termux on Android — no root, no proot.
 
 ## Tested Devices
 
-| Device | Cpu | Gpu | Ram | Storage |
-|---|---|---|---|---|
-| S24 Ultra | Snapdragon 8 Gen 3 | Adreno 750 | 12GB | 256GB |
-| Red Magic 9 Pro | Snapdragon 8 Gen 3 | Adreno 750 | 12GB | 256GB |
+| Device | Cpu | Gpu | Ram | Storage | FPS |
+|---|---|---|---|---|---|
+| S24 Ultra | Snapdragon 8 Gen 3 | Adreno 750 | 12GB | 256GB |  |
+| Red Magic 9 Pro | Snapdragon 8 Gen 3 | Adreno 750 | 12GB | 256GB |  |
 
 links to specs for phones
 
