@@ -39,6 +39,7 @@ bash setup.sh
 ```
 
 Start by selecting `Desktop` then `Xfce` to install the desktop environment 
+
 next select `Programs` then `mesa-runtime` to install graphics runtime for games and programs
 
 You will also need the
