@@ -97,10 +97,10 @@ bash setup.sh install Games factorio ~/storage/downloads/factorio_installer.sh
 | `Terraria` ||
 | `Starbound` ||
 | `Vintage Story` ||
-| `Morrowind via OpenMW` ||
+| `Morrowind` | `via OpenMW` ||
 | `Mindustry` ||
 | `OpenRA` ||
-| `Minecraft via Prism Launcher` |took 674.060321514s|
+| `Minecraft` | `via Prism Launcher` | `took 674.060321514s` |
 
 **Programs**
 | Programs ||
