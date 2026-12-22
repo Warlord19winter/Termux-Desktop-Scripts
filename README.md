@@ -23,6 +23,9 @@ Termux on Android — no root, no proot.
 | S24 Ultra | Snapdragon 8 Gen 3 | Adreno 750 | 12GB | 256GB |
 | Red Magic 9 Pro | Snapdragon 8 Gen 3 | Adreno 750 | 12GB | 256GB |
 
+links to specs for phones
+https://global.redmagic.gg/pages/redmagic-9-pro-specs?srsltid=AY6E9603bJsN_XGHeLlwg26-o3uKWaf8zt5l6nF6P6Mio4-3nWbQr5ks
+
 ## Quick start
 
 ```
