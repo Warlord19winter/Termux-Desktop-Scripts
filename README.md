@@ -91,8 +91,8 @@ bash setup.sh install Games factorio ~/storage/downloads/factorio_installer.sh
 
 **Games** 
 
-| Game | Time to install |
-|---|---|
+| Game | Launcher | Time to install |
+|---|---|---|
 | `Factorio` ||
 | `Terraria` ||
 | `Starbound` ||
