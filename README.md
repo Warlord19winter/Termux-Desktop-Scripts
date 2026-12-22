@@ -38,8 +38,8 @@ curl -fsSL https://raw.githubusercontent.com/Warlord19winter/Termux-Desktop-Scri
 bash setup.sh
 ```
 
-Start by selecting (1)##Desktop then (1)##Xfce to install the desktop environment 
-next select (4)##Programs then (5)##mesa-runtime to install graphics runtime for games and programs
+Start by selecting `Desktop` then `Xfce` to install the desktop environment 
+next select `Programs` then `mesa-runtime` to install graphics runtime for games and programs
 
 You will also need the
 [Termux:X11 app](https://github.com/termux/termux-x11/releases)
