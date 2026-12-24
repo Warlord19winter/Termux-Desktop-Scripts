@@ -1,6 +1,6 @@
 ## Updates for this repo
 
-added a dependancy folder for prism launcher
+add mic support to termux with my own app micserver
 
 ## You supply your own game files
 
