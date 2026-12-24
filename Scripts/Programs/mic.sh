@@ -1,21 +1,18 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# Installs a 'mic' command that bridges the MicServer app's PCM stream
-# into PulseAudio as a microphone source.
-#
-# The MicServer APK (holds RECORD_AUDIO, streams the mic on TCP 4040)
-# must be installed separately and started before running 'mic'.
+# Installs the MicServer app + a 'mic' command that bridges its PCM
+# stream into PulseAudio as a microphone source.
 set -e
 
-BIN="$PREFIX/bin/mic"
+RAW="https://raw.githubusercontent.com/Warlord19winter/Termux-Desktop-Srcripts/main/Scripts/Programs"
 
+# install the 'mic' bridge command.
+BIN="$PREFIX/bin/mic"
 cat > "$BIN" <<'SH'
 #!/data/data/com.termux/files/usr/bin/bash
 # bridge the MicServer app's PCM stream into PulseAudio as a mic source.
 pulseaudio --start
 
 FIFO="$PREFIX/tmp/mic.fifo"
-
-# clear any old module and stale pipe, then make a fresh source.
 pactl unload-module module-pipe-source
 rm -f "$FIFO"
 pactl load-module module-pipe-source source_name=mic file="$FIFO" \
@@ -28,6 +25,12 @@ while true; do
     sleep 1
 done
 SH
-
 chmod +x "$BIN"
-echo "installed. open the MicServer app, tap Start, then run: mic"
+
+# download the MicServer app and open the installer.
+echo "downloading the MicServer app..."
+curl -fsSL "$RAW/micserver.apk" -o "$HOME/micserver.apk"
+echo "opening the installer - tap Install..."
+termux-open "$HOME/micserver.apk"
+
+echo "done. open MicServer, tap Start, then run: mic"
